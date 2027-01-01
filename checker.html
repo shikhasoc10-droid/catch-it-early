@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catch It Early · Email and sign-in checker</title>
+  <link rel="stylesheet" href="checker.css">
+</head>
+<body>
+  <div class="practice" role="note"><strong>PRACTICE CASE</strong> · Falkenstein Automotive, m.weber and every email here are made up for training.</div>
+
+  <header class="top">
+    <h1>Catch It Early <small>Email and sign-in checker</small></h1>
+    <a class="navlink" href="index.html">&larr; See the night it started (Night Replay)</a>
+  </header>
+
+  <p class="project-line"><span>Our project</span> Create a phishing checker for Falkenstein Automotive's office staff, so a fake email like the one m.weber got is caught before anyone clicks.</p>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Got a strange email? Check it here.</h2>
+      <p class="lead">Nothing you type leaves your computer. The checker only reads the text. It never opens anything.</p>
+      <label for="from">Who is the email from?</label>
+      <input id="from" type="text" autocomplete="off" spellcheck="false" placeholder="name@company.com">
+      <label for="msg">What does the message say? <small>(optional)</small></label>
+      <textarea id="msg" rows="4" spellcheck="false" placeholder="Paste the text of the email here"></textarea>
+      <label for="shown">What does the link say on screen? <small>(optional)</small></label>
+      <input id="shown" type="text" autocomplete="off" spellcheck="false" placeholder="intranet.company.com/page">
+      <label for="real">Where does the link really go? <small>(optional)</small></label>
+      <input id="real" type="text" autocomplete="off" spellcheck="false" placeholder="company.com/page">
+      <p class="help">How to see where a link really goes: move your mouse over it <b>without clicking</b>. The real address appears at the bottom of your browser window.</p>
+      <label for="file">What is the attachment called? <small>(optional)</small></label>
+      <input id="file" type="text" autocomplete="off" spellcheck="false" placeholder="report.pdf">
+      <div class="row">
+        <button id="check" class="btn primary">Check this email</button>
+        <button id="demo" class="btn">Fill in m.weber's email</button>
+      </div>
+    </section>
+
+    <section id="result" class="card" aria-live="polite" hidden></section>
+
+    <section class="card">
+      <h2>Odd sign-in? Check it here.</h2>
+      <p class="lead">Did someone sign in from a strange place? Compare it with the last good sign-in.</p>
+      <div class="grid2">
+        <div><label for="lastTime">Last good sign-in: time</label><input id="lastTime" type="text" value="21:55:03" autocomplete="off" placeholder="21:55:03"></div>
+        <div><label for="lastCity">Last good sign-in: place</label><select id="lastCity"></select></div>
+        <div><label for="newTime">New sign-in: time</label><input id="newTime" type="text" autocomplete="off" placeholder="23:40:00"></div>
+        <div><label for="newCity">New sign-in: place</label><select id="newCity"></select></div>
+        <div><label for="newDevice">New sign-in: device</label><input id="newDevice" type="text" autocomplete="off" placeholder="iPhone"></div>
+        <div><label for="newResult">Did it work?</label><select id="newResult"><option value="success">success</option><option value="failed">failed</option></select></div>
+      </div>
+      <p class="help">If the new time is earlier than the last one, we assume it is the next day.</p>
+      <div class="row">
+        <button id="checkSignin" class="btn primary">Check this sign-in</button>
+        <button id="demoMine" class="btn">Fill in my Bengaluru trick</button>
+        <button id="demoCase" class="btn">Fill in the 02:13:55 sign-in</button>
+      </div>
+    </section>
+
+    <section id="signinResult" class="card" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="foot">Practice case: all names and events are made up. Addresses are shown as plain text, broken with [.] on purpose. Never open or visit them. Built by Shikha.</footer>
+
+  <script src="evidence/case.js"></script>
+  <script src="evidence/email.js"></script>
+  <script src="evidence/signins.js"></script>
+  <script src="data/cities.js"></script>
+  <script src="checker.js"></script>
+  <script src="signin.js"></script>
+</body>
+</html>

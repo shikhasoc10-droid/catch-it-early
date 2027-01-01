@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catch It Early · Night Replay · Case INC-4471</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="practice" role="note">
+    <strong>PRACTICE CASE</strong> · Falkenstein Automotive, m.weber and every event on this page are made up for training.
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 4.5 12 11 14 6.5-2 11-7 11-14V7L16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m11 16 4 4 7-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h1>Catch It Early <small>Night Replay</small></h1>
+        <p>Case INC-4471 · Falkenstein Automotive, Stuttgart</p>
+      </div>
+    </div>
+    <div class="who"><a class="navlink" href="checker.html">Open the Email Checker &rarr;</a>Employee <b>m.weber</b></div>
+  </header>
+
+  <div class="project-line"><span>Our project</span> Create a phishing checker for Falkenstein Automotive's office staff, so a fake email like the one m.weber got is caught before anyone clicks.</div>
+
+  <main class="stage">
+    <section class="card map-card" aria-label="Map of the night">
+      <div class="hud hud-left">
+        <div class="clock" aria-live="off"><span id="day">DAY 1</span><b id="time">18:00:00</b></div>
+        <div id="status" class="pill calm">Quiet evening</div>
+        <div id="speed" class="speed">Press play</div>
+      </div>
+      <div id="deadline" class="hud hud-right" hidden>
+        <span class="k">72-hour notice clock started</span>
+        <b>Alarm 02:14, Day 2</b>
+        <span class="v" id="deadline-text"></span>
+      </div>
+      <svg id="map" viewBox="0 0 800 510" role="img" aria-label="Schematic map with Stuttgart and Rotterdam"></svg>
+      <div class="legend">
+        <span><i class="dot ok"></i>Sign-in worked</span>
+        <span><i class="dot warn"></i>Sign-in failed</span>
+        <span><i class="dot bad"></i>Impossible sign-in</span>
+        <span class="muted">Schematic map · rings = distance from Stuttgart</span>
+      </div>
+    </section>
+
+    <aside class="card side" aria-label="Evidence">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="feed" aria-selected="true">Live feed</button>
+        <button role="tab" data-tab="email" aria-selected="false">Email</button>
+        <button role="tab" data-tab="travel" aria-selected="false">Travel check</button>
+        <button role="tab" data-tab="clues" aria-selected="false">Clues</button>
+      </div>
+      <div class="panels">
+        <div id="p-feed" class="panel" role="tabpanel"></div>
+        <div id="p-email" class="panel" role="tabpanel" hidden></div>
+        <div id="p-travel" class="panel" role="tabpanel" hidden></div>
+        <div id="p-clues" class="panel" role="tabpanel" hidden></div>
+      </div>
+    </aside>
+
+    <section class="card timeline-card" aria-label="Timeline">
+      <div class="controls">
+        <button id="btn-play" class="btn primary">Play the night</button>
+        <button id="btn-next" class="btn">Next event</button>
+        <button id="btn-restart" class="btn ghost">Restart</button>
+        <span class="hint">Drag the timeline or press Space, ← and → on your keyboard.</span>
+      </div>
+      <div class="axis-wrap">
+        <div id="axis" class="axis"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Practice case: all names, places and events are made up. Addresses are shown as plain text, broken with [.] on purpose. Never open or visit them. Built by Shikha.
+  </footer>
+
+  <script src="evidence/case.js"></script>
+  <script src="evidence/email.js"></script>
+  <script src="evidence/signins.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
